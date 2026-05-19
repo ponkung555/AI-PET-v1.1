@@ -7,4 +7,5 @@ env/
 .vscode/
 .codex_tmp/
 build/
+dist/
 *.spec

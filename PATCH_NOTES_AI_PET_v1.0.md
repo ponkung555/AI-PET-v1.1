@@ -7,6 +7,8 @@ Main file: `little_ai_desktop.py`
 
 AI PET started as a small experiment inspired by a tiny Claude walking on a desktop taskbar. It grew into a lightweight multi-pet desktop companion app with Claude, Codex, and Gemini pets, each with personality, movement, click actions, moods, speech bubbles, startup support, and a packaged Windows executable.
 
+Next release repo/page: [AI PET v1.1](https://github.com/ponkung555/AI-PET-v1.1)
+
 ---
 
 ## Normal User Part

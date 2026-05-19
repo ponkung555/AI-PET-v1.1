@@ -1,11 +1,18 @@
-# Patch Notes: AI PET v1.0
+# Patch Notes: AI PET v1.1
 
-Release date: 2026-05-19  
+Release date: 2026-05-20  
 Project: AI PET  
 Platform target: Windows desktop  
 Main file: `little_ai_desktop.py`
 
-AI PET started as a small experiment inspired by a tiny Claude walking on a desktop taskbar. It grew into a lightweight multi-pet desktop companion app with Claude, Codex, and Gemini pets, each with personality, movement, click actions, moods, speech bubbles, startup support, and a packaged Windows executable.
+AI PET v1.1 builds on the v1.0 desktop pet app with settings, better app launch configuration, real multi-monitor support, optional tray controls, richer pet personalities, improved sprite animation, and a cleaner release workflow.
+
+## Patch History
+
+- Latest repo/page: [AI PET v1.1](https://github.com/ponkung555/AI-PET-v1.1)
+- Previous repo/page: [AI PET v1.0](https://github.com/ponkung555/AI-PET-v1.0)
+- Latest local notes: `PATCH_NOTES_AI_PET_v1.1.md`
+- Previous local notes: `PATCH_NOTES_AI_PET_v1.0.md`
 
 ---
 
@@ -23,7 +30,7 @@ AI PET is a tiny desktop companion app. It places small pixel pets on your deskt
 
 By default, opening AI PET now starts all pets at the same time.
 
-### Main v1.0 Features
+### Main v1.1 Features
 
 #### 1. Three AI Pets
 
@@ -43,7 +50,7 @@ Launching AI PET now opens every pet by default:
 python .\little_ai_desktop.py
 ```
 
-The packaged desktop shortcut also opens all pets by default.
+The packaged desktop shortcut also opens the pets listed in `settings.json`.
 
 You can still open only one pet:
 
@@ -59,15 +66,22 @@ You can also manually choose a group:
 python .\little_ai_desktop.py --pet claude,codex
 ```
 
+For development logs and small debug bubbles:
+
+```powershell
+python .\little_ai_desktop.py --dev
+```
+
 #### 3. Click To Open The AI
 
 Clicking a pet makes it react and opens or focuses the matching AI.
 
 - Claude opens or focuses Claude.
 - Codex opens or focuses Codex.
-- Gemini opens Gemini in Chrome at `https://gemini.google.com/app`.
+- Gemini opens Gemini in Chrome at the URL configured in `settings.json`.
 
 If Claude or Codex is already open but minimized, AI PET tries to restore and focus the window.
+Each pet menu also includes `Configure ... launch...` and `Test app launch`.
 
 #### 4. Drag Reactions
 
@@ -81,9 +95,16 @@ Pets occasionally stop and idle.
 
 Idle behavior includes:
 
-- Claude blinking.
-- Codex pausing with a prompt-like idle face.
-- Gemini shifting into a calmer sparkle frame.
+- Multiple walking frames per pet.
+- Direction-aware sprites that face the way they walk.
+- Sleeping frames after long idle time.
+- Happy frames that are distinct from surprised frames.
+- Claude blinking and doing a tiny hop.
+- Codex pausing with a prompt-like idle face and blinking cursor.
+- Gemini shifting into a calmer sparkle frame with particle sparkles.
+- Claude pauses more often and says more thoughtful lines.
+- Codex moves faster and uses terminal-styled bubbles.
+- Gemini sparkles, compares options, and drifts more gently.
 
 These animations are intentionally simple so the app stays light.
 
@@ -130,7 +151,8 @@ Pets can:
 - Pause and look around.
 - Bounce softly from screen edges.
 - Follow the cursor when enabled.
-- Stay above the Windows taskbar on the primary display.
+- Stay inside the active monitor work area.
+- Respect taskbars on different monitors.
 
 Right-click a pet and toggle:
 
@@ -148,11 +170,40 @@ Examples:
 - On drag: `woah!`
 - On copied prompt: `copied prompt`
 - On failed app launch: `set CLAUDE_APP_PATH?`
-- During idle: short pet-specific phrases like `thinking...`, `ready.`, or `build?`
+- During idle: pet-specific phrases like `one thought...`, `$ inspect`, or `option A/B?`
 
 The bubbles auto-hide after a moment.
 
-#### 10. Quick Action Menu
+#### 10. Settings And Preferences
+
+AI PET reads `settings.json` from the project folder. If the file is missing, the app creates it with safe defaults.
+
+Current settings:
+
+```json
+{
+  "default_pets": ["claude", "codex", "gemini"],
+  "pet_scale": 5,
+  "walking_speed_range": [1.1, 3.0],
+  "bottom_taskbar_offset": 58,
+  "bubbles_enabled": true,
+  "startup_enabled": false,
+  "gemini_url": "https://gemini.google.com/app",
+  "CLAUDE_APP_PATH": "",
+  "CODEX_APP_PATH": "",
+  "app_paths": {
+    "claude": "",
+    "codex": ""
+  }
+}
+```
+
+`--pet` still overrides `default_pets` for that launch.
+
+Claude and Codex paths can be saved from the pet menu with `Configure ... launch...`.
+Gemini uses the same menu item to save its URL.
+
+#### 11. Quick Action Menu
 
 Right-clicking a pet opens a small action menu.
 
@@ -160,6 +211,8 @@ Common actions:
 
 - Ask the pet's AI.
 - Open the pet's AI.
+- Test app launch.
+- Configure app launch path or URL.
 - Switch pet type.
 - Copy quick prompt.
 - Toggle follow cursor.
@@ -172,7 +225,7 @@ Codex also has developer-focused actions:
 - Open project folder.
 - Open terminal here.
 
-#### 11. Copy Quick Prompt
+#### 12. Copy Quick Prompt
 
 Each pet has prompt shortcuts.
 
@@ -184,7 +237,7 @@ Examples:
 
 Choosing a prompt copies it to your clipboard.
 
-#### 12. Windows Startup Option
+#### 13. Windows Startup Option
 
 AI PET can be set to start when Windows signs in.
 
@@ -201,7 +254,27 @@ AI PET.cmd
 
 in the Windows Startup folder.
 
-#### 13. Packaged Windows App
+You can also set `"startup_enabled": true` or `false` in `settings.json`.
+
+#### 14. Optional Tray Icon
+
+If `pystray` and Pillow are installed, AI PET adds a system tray icon.
+
+Tray actions:
+
+- `Show all pets`
+- `Hide all pets`
+- `Enable startup`
+- `Disable startup`
+- `Quit`
+
+The tray dependency is optional. Without it, AI PET keeps using the pet right-click menus.
+
+```powershell
+python -m pip install pystray pillow
+```
+
+#### 15. Packaged Windows App
 
 AI PET has been packaged into a Windows `.exe`.
 
@@ -217,7 +290,7 @@ A Desktop shortcut was also created:
 C:\Users\ASUS\Desktop\AI PET.lnk
 ```
 
-#### 14. Lightweight Design
+#### 16. Lightweight Design
 
 AI PET was designed to stay friendly for lower-spec PCs.
 
@@ -246,13 +319,14 @@ Little AI Desktop/
   little_ai_desktop.py
   README.md
   PATCH_NOTES_AI_PET_v1.0.md
+  PATCH_NOTES_AI_PET_v1.1.md
+  settings.json
+  make_release.ps1
   .gitignore
   assets/
     ai_pet.ico
-    little_ai_desktop.ico
   dist/
     AI PET.exe
-    Little AI Desktop.exe
   prototypes/
     codex_avatar_prototype.svg
   scripts/
@@ -868,7 +942,17 @@ Build script:
 scripts/build_exe.ps1
 ```
 
-The build command:
+Release script:
+
+```text
+make_release.ps1
+```
+
+`make_release.ps1` cleans old build artifacts, checks the Python source, and rebuilds the release executable.
+
+The packaged app uses PyInstaller `--windowed`, so release builds open without a console window.
+
+The core build command:
 
 ```powershell
 python -m PyInstaller `
@@ -939,10 +1023,11 @@ env/
 .vscode/
 .codex_tmp/
 build/
+dist/
 *.spec
 ```
 
-`dist/` is currently not ignored, so the built `.exe` is visible in project status.
+Decision: `dist/` is generated release output and is ignored going forward. Rebuild it with `make_release.ps1`.
 
 Older generated artifacts were cleaned before publishing:
 
@@ -991,19 +1076,19 @@ PyInstaller version used:
 
 ---
 
-## Known Limitations In v1.0
+## Known Limitations In v1.1
 
-1. Multi-monitor support is not complete.
+1. Multi-monitor support uses Windows work areas.
 
-   Current movement is based on primary display dimensions from Tk. `screen_bounds()` exists as the future integration point for monitor work areas.
+   Pets now stay on the monitor they are dragged to and avoid taskbar-covered areas. More advanced per-monitor persistence can still be added later.
 
-2. No real tray icon yet.
+2. Tray icon depends on optional packages.
 
-   The app uses right-click pet menus instead. A tray icon would likely need `pystray` or a small Windows-specific integration.
+   The app uses `pystray` and Pillow only when they are installed. Right-click pet menus remain the dependency-free fallback.
 
-3. No settings file yet.
+3. Runtime settings are still file-edited.
 
-   Configuration currently lives in constants or command-line arguments.
+   `settings.json` now exists, but there is not yet an in-app settings window.
 
 4. App launch/focus can depend on Windows behavior.
 
@@ -1023,11 +1108,11 @@ PyInstaller version used:
 
 ---
 
-## Ideas For The Next Patch
+## v1.1 Completed Work And Future Ideas
 
-### v1.1 Candidate: Settings And Preferences
+### Completed: Settings And Preferences
 
-Add a `settings.json` file for:
+Added a `settings.json` file for:
 
 - Default pets.
 - Pet scale.
@@ -1038,19 +1123,18 @@ Add a `settings.json` file for:
 - Gemini URL.
 - Claude/Codex app paths.
 
-### v1.1 Candidate: Cleanup And Release Mode
+### Completed: Cleanup And Release Mode
 
-Add clearer dev/release separation:
+Added clearer dev/release separation:
 
-- `--dev` mode with debug bubbles or logs.
-- Release mode without console.
-- Clean old build artifacts.
-- Decide whether `dist/` should be ignored or committed.
-- Add a simple `make_release.ps1`.
+- `--dev` mode with debug bubbles and logs.
+- Release builds use PyInstaller `--windowed` to avoid a console.
+- `make_release.ps1` cleans old build artifacts and rebuilds the app.
+- `dist/` is treated as generated output and ignored going forward.
 
-### v1.1 Candidate: Real Multi-Monitor Support
+### Completed: Real Multi-Monitor Support
 
-Improve `screen_bounds()` so pets can:
+Improved `screen_bounds()` so pets can:
 
 - Stay on the monitor they are dragged to.
 - Respect taskbars on different monitors.
@@ -1061,9 +1145,9 @@ Possible approaches:
 - Windows API through `ctypes`.
 - Optional dependency such as `screeninfo`.
 
-### v1.1 Candidate: Tray Icon
+### Completed: Tray Icon
 
-Add a system tray icon with:
+Added an optional system tray icon with:
 
 - Show all pets.
 - Hide all pets.
@@ -1079,9 +1163,9 @@ pystray
 
 This should remain optional because AI PET has stayed dependency-light so far.
 
-### v1.1 Candidate: Better Sprite And Animation System
+### Completed: Better Sprite And Animation System
 
-Improve animation while keeping memory low:
+Improved animation while keeping memory low:
 
 - Multiple walking frames per pet.
 - Direction-aware sprites.
@@ -1091,24 +1175,24 @@ Improve animation while keeping memory low:
 - Codex cursor blink.
 - Claude tiny hop.
 
-### v1.1 Candidate: Pet Personalities
+### Completed: Pet Personalities
 
-Give each pet more unique behavior:
+Gave each pet more unique behavior:
 
 - Claude pauses more often and says thoughtful phrases.
 - Codex moves faster and uses terminal-like bubbles.
 - Gemini sparkles, compares, and drifts more gently.
 
-### v1.1 Candidate: Better App Integration
+### Completed: Better App Integration
 
-Add configurable app launch paths:
+Added configurable app launch paths:
 
 - Save `CLAUDE_APP_PATH`.
 - Save `CODEX_APP_PATH`.
 - Configure Gemini URL.
 - Add "Test app launch" menu item.
 
-### v1.1 Candidate: Mini Installer
+### Future Candidate: Mini Installer
 
 Add an installer-like setup script:
 
@@ -1117,7 +1201,7 @@ Add an installer-like setup script:
 - Optionally enable startup.
 - Remove old app names and old artifacts.
 
-### v1.1 Candidate: Hide / Sleep Mode
+### Future Candidate: Hide / Sleep Mode
 
 Useful menu actions:
 
@@ -1127,7 +1211,7 @@ Useful menu actions:
 - Wake all pets.
 - Quiet mode with no bubbles.
 
-### v1.1 Candidate: Save Pet Positions
+### Future Candidate: Save Pet Positions
 
 Remember:
 
@@ -1140,13 +1224,20 @@ This probably belongs with `settings.json`.
 
 ---
 
-## v1.0 Summary
+## v1.1 Summary
 
-AI PET v1.0 turns the original "tiny Claude walking on the desktop" idea into a small, packaged Windows desktop companion app with three AI pets.
+AI PET v1.1 turns the original "tiny Claude walking on the desktop" idea into a more configurable and release-ready Windows desktop companion app with three AI pets.
 
 It includes:
 
 - Claude, Codex, and Gemini pets.
+- Settings file support.
+- Configurable app launch paths and Gemini URL.
+- Real multi-monitor support.
+- Optional tray icon.
+- Pet personalities.
+- Better sprite animation.
+- Dev/release mode separation.
 - Click-to-open behavior.
 - Drag reactions.
 - Idle animations.
@@ -1161,4 +1252,4 @@ It includes:
 - PyInstaller packaging.
 - Desktop shortcut.
 
-The app remains intentionally lightweight, using Tkinter and standard-library Python for runtime behavior.
+The app remains intentionally lightweight, using Tkinter and standard-library Python for core runtime behavior. Optional tray support uses `pystray` and Pillow when installed.

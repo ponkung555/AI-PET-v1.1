@@ -944,7 +944,7 @@ build/
 
 `dist/` is currently not ignored, so the built `.exe` is visible in project status.
 
-There are also older generated artifacts still present:
+Older generated artifacts were cleaned before publishing:
 
 ```text
 assets\little_ai_desktop.ico
@@ -953,7 +953,7 @@ Little AI Desktop.spec
 AI PET.spec
 ```
 
-The `.spec` files are ignored by `.gitignore`, but they still exist locally.
+The `.spec` files are ignored by `.gitignore`, and only the current `AI PET.exe` is intended for release.
 
 ### Verification Performed
 

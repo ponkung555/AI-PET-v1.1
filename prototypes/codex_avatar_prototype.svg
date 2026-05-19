@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420" role="img" aria-labelledby="title desc">
+  <title id="title">Codex Desktop Pet Prototype</title>
+  <desc id="desc">Three pixel-style Codex avatar ideas: terminal pet, code cube, and prompt creature.</desc>
+  <rect width="960" height="420" fill="#111318"/>
+
+  <g transform="translate(80 58)">
+    <text x="0" y="0" fill="#d7dde8" font-family="Consolas, monospace" font-size="22">A. Terminal Pet</text>
+    <text x="0" y="30" fill="#8b93a3" font-family="Consolas, monospace" font-size="15">Recommended: readable as Codex, cute at taskbar size</text>
+    <g transform="translate(42 72) scale(10)" shape-rendering="crispEdges">
+      <rect x="2" y="0" width="18" height="2" fill="#3b414c"/>
+      <rect x="0" y="2" width="22" height="12" fill="#20242c"/>
+      <rect x="2" y="4" width="18" height="8" fill="#101318"/>
+      <rect x="5" y="6" width="2" height="3" fill="#6ef2b1"/>
+      <rect x="15" y="6" width="2" height="3" fill="#6ef2b1"/>
+      <rect x="8" y="10" width="3" height="1" fill="#dce7f5"/>
+      <rect x="11" y="11" width="3" height="1" fill="#dce7f5"/>
+      <rect x="4" y="14" width="3" height="3" fill="#2e3440"/>
+      <rect x="15" y="14" width="3" height="3" fill="#2e3440"/>
+    </g>
+    <g transform="translate(42 238) scale(10)" shape-rendering="crispEdges">
+      <rect x="2" y="0" width="18" height="2" fill="#3b414c"/>
+      <rect x="0" y="2" width="22" height="12" fill="#20242c"/>
+      <rect x="2" y="4" width="18" height="8" fill="#101318"/>
+      <rect x="4" y="5" width="4" height="4" fill="#6ef2b1"/>
+      <rect x="14" y="5" width="4" height="4" fill="#6ef2b1"/>
+      <rect x="9" y="10" width="1" height="2" fill="#f6d365"/>
+      <rect x="12" y="10" width="1" height="2" fill="#f6d365"/>
+      <rect x="4" y="14" width="3" height="3" fill="#2e3440"/>
+      <rect x="15" y="14" width="3" height="3" fill="#2e3440"/>
+    </g>
+    <text x="42" y="228" fill="#8b93a3" font-family="Consolas, monospace" font-size="15">normal</text>
+    <text x="42" y="394" fill="#8b93a3" font-family="Consolas, monospace" font-size="15">surprised click frame</text>
+  </g>
+
+  <g transform="translate(390 58)">
+    <text x="0" y="0" fill="#d7dde8" font-family="Consolas, monospace" font-size="22">B. Code Cube</text>
+    <text x="0" y="30" fill="#8b93a3" font-family="Consolas, monospace" font-size="15">More mascot-like, less obvious as an app launcher</text>
+    <g transform="translate(44 84) scale(10)" shape-rendering="crispEdges">
+      <rect x="3" y="0" width="13" height="3" fill="#353b46"/>
+      <rect x="0" y="3" width="19" height="12" fill="#252a33"/>
+      <rect x="2" y="5" width="3" height="2" fill="#6ef2b1"/>
+      <rect x="14" y="5" width="3" height="2" fill="#6ef2b1"/>
+      <rect x="6" y="9" width="2" height="1" fill="#dce7f5"/>
+      <rect x="8" y="10" width="3" height="1" fill="#dce7f5"/>
+      <rect x="11" y="9" width="2" height="1" fill="#dce7f5"/>
+      <rect x="3" y="15" width="3" height="3" fill="#2e3440"/>
+      <rect x="13" y="15" width="3" height="3" fill="#2e3440"/>
+    </g>
+    <g transform="translate(44 248) scale(10)" shape-rendering="crispEdges">
+      <rect x="3" y="0" width="13" height="3" fill="#353b46"/>
+      <rect x="0" y="3" width="19" height="12" fill="#252a33"/>
+      <rect x="1" y="4" width="5" height="4" fill="#6ef2b1"/>
+      <rect x="13" y="4" width="5" height="4" fill="#6ef2b1"/>
+      <rect x="8" y="10" width="3" height="2" fill="#f6d365"/>
+      <rect x="3" y="15" width="3" height="3" fill="#2e3440"/>
+      <rect x="13" y="15" width="3" height="3" fill="#2e3440"/>
+    </g>
+  </g>
+
+  <g transform="translate(690 58)">
+    <text x="0" y="0" fill="#d7dde8" font-family="Consolas, monospace" font-size="22">C. Prompt Blob</text>
+    <text x="0" y="30" fill="#8b93a3" font-family="Consolas, monospace" font-size="15">Cutest, but less distinct from generic chat mascots</text>
+    <g transform="translate(34 84) scale(10)" shape-rendering="crispEdges">
+      <rect x="4" y="0" width="12" height="2" fill="#2a303a"/>
+      <rect x="2" y="2" width="16" height="2" fill="#2a303a"/>
+      <rect x="0" y="4" width="20" height="10" fill="#20242c"/>
+      <rect x="2" y="6" width="3" height="3" fill="#6ef2b1"/>
+      <rect x="15" y="6" width="3" height="3" fill="#6ef2b1"/>
+      <rect x="7" y="10" width="3" height="1" fill="#dce7f5"/>
+      <rect x="10" y="11" width="3" height="1" fill="#dce7f5"/>
+      <rect x="4" y="14" width="3" height="3" fill="#2e3440"/>
+      <rect x="13" y="14" width="3" height="3" fill="#2e3440"/>
+    </g>
+    <g transform="translate(34 248) scale(10)" shape-rendering="crispEdges">
+      <rect x="4" y="0" width="12" height="2" fill="#2a303a"/>
+      <rect x="2" y="2" width="16" height="2" fill="#2a303a"/>
+      <rect x="0" y="4" width="20" height="10" fill="#20242c"/>
+      <rect x="1" y="5" width="5" height="4" fill="#6ef2b1"/>
+      <rect x="14" y="5" width="5" height="4" fill="#6ef2b1"/>
+      <rect x="8" y="10" width="4" height="2" fill="#f6d365"/>
+      <rect x="4" y="14" width="3" height="3" fill="#2e3440"/>
+      <rect x="13" y="14" width="3" height="3" fill="#2e3440"/>
+    </g>
+  </g>
+</svg>
